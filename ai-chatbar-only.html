@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Recruiting Assistant - Chat Bar</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="dashboard-styles.css" />
+    <style>
+        body { 
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            margin: 0; 
+            padding: 24px 0; 
+        }
+        .page-wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    </style>
+    </head>
+<body>
+    <div class="page-wrap">
+        <div class="ai-chatbar" id="aiChatbar">
+            <div class="ai-chatbar-top">
+                <span class="ai-chip-pill"><i class="fas fa-wand-magic-sparkles"></i> AI Recruiting Assistant</span>
+                <span class="text-secondary" style="font-size:0.95rem">Ask me anything about the recruiting process, colleges you'd be a good fit for or detailed stats on specific college teams.</span>
+            </div>
+            <div class="ai-input-row">
+                <input id="aiInput" class="ai-input" type="text" placeholder="What college golf teams am I a good fit for?" />
+                <button id="aiSend" class="ai-send-btn" aria-label="Send">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="ai-suggestions-row">
+                <div class="ai-suggestions">
+                    <button class="ai-suggestion-chip" data-q="When should I start reaching out to college coaches">When should I start reaching out to college coaches? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                    <button class="ai-suggestion-chip" data-q="What schools similar to Colgate might I be a fit for?">What schools am I a good fit for given my junior golf performance and academic preferences? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                    <button class="ai-suggestion-chip" data-q="How does the junior golf performance of Colgate players compare to mine?">What tournaments should I be playing in to get my ranking up? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                </div>
+                <div class="ai-tools">
+                    <i class="fas fa-sliders"></i> Tools
+                </div>
+            </div>
+            <div class="ai-chatpanel" id="aiPanel" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+        // Minimal client-side behavior for the compact chat bar
+        (function() {
+            const input = document.getElementById('aiInput');
+            const sendBtn = document.getElementById('aiSend');
+            const panel = document.getElementById('aiPanel');
+            const suggestions = document.querySelectorAll('.ai-suggestion-chip');
+
+            function appendMsg(text, who) {
+                panel.classList.add('open');
+                const div = document.createElement('div');
+                div.className = `ai-msg ${who}`;
+                div.textContent = text;
+                panel.appendChild(div);
+                panel.scrollTop = panel.scrollHeight;
+            }
+
+            function fakeAIResponse(q) {
+                if (/kircher/i.test(q)) {
+                    return 'Coach Kircher typically reviews emails early mornings and early afternoons on weekdays. Include your academics, tournament results, and a concise intro.';
+                }
+                if (/similar|schools/i.test(q)) {
+                    return 'Based on academic selectivity and program profile, consider Patriot League and comparable D1 programs with strong academics.';
+                }
+                if (/junior|performance|compare/i.test(q)) {
+                    return 'Compare your scoring differential, national ranking, and strength of schedule to current roster averages to gauge fit.';
+                }
+                return 'I can help analyze program fit, outreach timing, and compare your profile with current players. Ask a specific question to begin.';
+            }
+
+            function send() {
+                const val = (input.value || '').trim();
+                if (!val) return;
+                appendMsg(val, 'user');
+                input.value = '';
+                setTimeout(() => appendMsg(fakeAIResponse(val), 'bot'), 400);
+            }
+
+            sendBtn.addEventListener('click', send);
+            input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+            suggestions.forEach(btn => btn.addEventListener('click', () => { input.value = btn.getAttribute('data-q'); send(); }));
+        })();
+    </script>
+</body>
+</html>
+
+
+
+

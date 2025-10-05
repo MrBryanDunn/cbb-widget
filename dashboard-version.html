@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Golf Guide - Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1><i class="fas fa-golf-ball"></i> Colgate Raiders</h1>
+        </div>
+
+        <!-- Compact AI Chat Bar (below header, above content) -->
+        <div class="ai-chatbar" id="aiChatbar">
+            <div class="ai-chatbar-top">
+                <span class="ai-chip-pill"><i class="fas fa-wand-magic-sparkles"></i> AI Recruiting Assistant</span>
+                <span class="text-secondary" style="font-size:0.95rem">Ask me anything about the Colgate Raiders</span>
+            </div>
+            <div class="ai-input-row">
+                <input id="aiInput" class="ai-input" type="text" placeholder="Am I a good fit for the Colgate Raiders golf team?" />
+                <button id="aiSend" class="ai-send-btn" aria-label="Send">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="ai-suggestions-row">
+                <div class="ai-suggestions">
+                    <button class="ai-suggestion-chip" data-q="What is the best time to reach out to Coach Kircher?">What is the best time to reach out to Coach Kircher? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                    <button class="ai-suggestion-chip" data-q="What schools similar to Colgate might I be a fit for?">What schools similar to Colgate might I be a fit for? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                    <button class="ai-suggestion-chip" data-q="How does the junior golf performance of Colgate players compare to mine? ">How does the junior golf performance of Colgate players compare to mine? <i class="fas fa-arrow-up-right-from-square"></i></button>
+                </div>
+                <div class="ai-tools">
+                    <i class="fas fa-sliders"></i> Tools
+                </div>
+            </div>
+            <div class="ai-chatpanel" id="aiPanel" aria-live="polite"></div>
+        </div>
+
+        <!-- Action Section -->
+        <!-- <div class="dashboard-card text-center">
+            <a href="/" class="action-button">
+                <i class="fas fa-search"></i> Start a New Search
+            </a>
+        </div> -->
+
+        <!-- Team Information -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2>Team Overview</h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="info-section">
+                    <h3><i class="fas fa-flag"></i> Colgate Raiders</h3>
+                    <p><strong>Raiders</strong></p>
+                    <p><strong>Program:</strong> <a href="https://gocolgateraiders.com/index.aspx?tab=golf&path=mgolf" target="_blank">Colgate Raiders</a></p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <p><strong>Address:</strong> 13 Oak Dr.</p>
+                    <p><strong>City:</strong> Hamilton, New York 13346-1398</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-trophy"></i> Program Details</h3>
+                    <p><strong>Organization:</strong> NCAA Div I</p>
+                    <p><strong>Conference:</strong> Patriot League</p>
+                    <p><strong>Golf Scholarships:</strong> <img src="/img/NoScholarship.gif" alt="No" style="height: 20px; vertical-align: middle;"> No</p>
+                    <p><strong>Academic Scholarships:</strong> <img src="/img/YesScholarship.gif" alt="Yes" style="height: 20px; vertical-align: middle;"> Yes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Head Coach Information -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-user-tie"></i> Head Coach - JP Kircher</h2>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span><strong>Office Phone:</strong> Not Available</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span><strong>Mobile Phone:</strong> Not Available</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-building"></i>
+                    <span><strong>Athletic Dept:</strong> 315-824-7611</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><strong>Email:</strong> <a href="mailto:JKircher@colgate.edu">JKircher@colgate.edu</a></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Facilities -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-golf-ball"></i> Team Facilities</h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="info-section">
+                    <h3><i class="fas fa-flag-checkered"></i> School Owned Course</h3>
+                    <p><strong>Seven Oaks Golf Course</strong></p>
+                    <p>Located on the Colgate campus and host of the 1977 NCAA Division I championship, is rated as one of the top five collegiate courses in the country.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-dumbbell"></i> Practice Facilities</h3>
+                    <p>They have a practice facility at their golf course.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Information -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Academic Profile</h2>
+            </div>
+            <div class="dashboard-grid-2">
+                <div class="info-section">
+                    <h3><i class="fas fa-chart-line"></i> Freshman Class Profile</h3>
+                    <p><strong>Average SAT (EBRW + Math):</strong> 1410</p>
+                    <p><strong>SAT 25-75 Percentile:</strong> 1330 - 1500</p>
+                    <p><strong>Average ACT:</strong> 32.0</p>
+                    <p><strong>ACT 25-75 Percentile:</strong> 31.0 - 34.0</p>
+                    <p><strong>Application Deadline:</strong> 1/15</p>
+                    <p><strong>Acceptance Rate:</strong> 23%</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-book-open"></i> Major Fields of Study</h3>
+                    <p>African/Asian and International Studies, Art, Classics, Drama, Economics, Education, Foreign Languages, Liberal Arts, Music, Pre-Dental, Pre-Law, Pre-Medicine, Psychology, Religion, Sciences (Biology, Chemistry, Physics, etc.), Sciences (Computer Science), Sciences (Environmental Sciences), Sciences (Mathematics), Social Sciences</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demographics and Tuition -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-pie"></i> Demographics & Financial</h2>
+            </div>
+            <div class="dashboard-grid-2">
+                <div class="info-section">
+                    <h3><i class="fas fa-users"></i> Demographics Information</h3>
+                    <div class="dashboard-table">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>City/Town Pop.</th>
+                                    <th>Type</th>
+                                    <th>Founded</th>
+                                    <th>Enrollment</th>
+                                    <th>Gender Mix</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Under 5K</td>
+                                    <td>Private</td>
+                                    <td>1819</td>
+                                    <td>3,000</td>
+                                    <td>45% M - 55% F</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-dollar-sign"></i> Tuition, Room, and Board</h3>
+                    <div class="dashboard-table">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Area Resident</th>
+                                    <th>State Resident</th>
+                                    <th>Non-resident</th>
+                                    <th>R & B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>N/A</td>
+                                    <td>$64,290</td>
+                                    <td>$64,290</td>
+                                    <td>$16,106</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tournaments -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-calendar-alt"></i> Current 2023-2024 Tournaments</h2>
+                <span class="badge badge-dark">11 Events</span>
+            </div>
+            <div class="dataTables_wrapper">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6">
+                        <div class="dataTables_length" id="tournamentsTable_length">
+                            <label>Show 
+                                <select name="tournamentsTable_length" aria-controls="tournamentsTable" class="form-select form-select-sm">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select> entries
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <div id="tournamentsTable_filter" class="dataTables_filter">
+                            <label>Search:
+                                <input type="search" class="form-control form-control-sm" placeholder="" aria-controls="tournamentsTable">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row dt-row">
+                    <div class="col-sm-12">
+                        <table id="tournamentsTable" class="dashboard-table" style="width: 100%;" aria-describedby="tournamentsTable_info">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Tournament Name</th>
+                                    <th>Tournament Type</th>
+                                    <th>Course</th>
+                                    <th>Location</th>
+                                    <th>Start Date</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Alex Lagowitz Memorial Invitational</td>
+                                    <td>team</td>
+                                    <td></td>
+                                    <td>Hamilton, NY</td>
+                                    <td>2023-09-02</td>
+                                    <td><a href="https://scoreboard.clippd.com/tournaments/230071/scoring/team" class="clippd-link" target="_blank">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>2023 Cornell Invitational</td>
+                                    <td>team</td>
+                                    <td></td>
+                                    <td>Watchung, NJ</td>
+                                    <td>2023-09-10</td>
+                                    <td><a href="https://scoreboard.clippd.com/tournaments/230200/scoring/team" class="clippd-link" target="_blank">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Temple Invitational</td>
+                                    <td>team</td>
+                                    <td></td>
+                                    <td>Plymouth Meeting, PA</td>
+                                    <td>2023-09-16</td>
+                                    <td><a href="https://scoreboard.clippd.com/tournaments/230306/scoring/team" class="clippd-link" target="_blank">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Columbia Autumn Invitational</td>
+                                    <td>team</td>
+                                    <td></td>
+                                    <td>Lake Placid, NY</td>
+                                    <td>2023-09-30</td>
+                                    <td><a href="https://scoreboard.clippd.com/tournaments/230622/scoring/team" class="clippd-link" target="_blank">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Bucknell Invitational</td>
+                                    <td>team</td>
+                                    <td></td>
+                                    <td>Lewisburg, PA</td>
+                                    <td>2023-10-08</td>
+                                    <td><a href="https://scoreboard.clippd.com/tournaments/230767/scoring/team" class="clippd-link" target="_blank">View</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-5">
+                        <div class="dataTables_info" id="tournamentsTable_info" role="status" aria-live="polite">
+                            Showing 1 to 5 of 11 entries
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <div class="dataTables_paginate paging_simple_numbers" id="tournamentsTable_paginate">
+                            <ul class="pagination">
+                                <li class="paginate_button page-item previous disabled" id="tournamentsTable_previous">
+                                    <a aria-controls="tournamentsTable" aria-disabled="true" role="link" data-dt-idx="previous" tabindex="0" class="page-link">Previous</a>
+                                </li>
+                                <li class="paginate_button page-item active">
+                                    <a href="#" aria-controls="tournamentsTable" role="link" aria-current="page" data-dt-idx="0" tabindex="0" class="page-link">1</a>
+                                </li>
+                                <li class="paginate_button page-item">
+                                    <a href="#" aria-controls="tournamentsTable" role="link" data-dt-idx="1" tabindex="0" class="page-link">2</a>
+                                </li>
+                                <li class="paginate_button page-item next" id="tournamentsTable_next">
+                                    <a href="#" aria-controls="tournamentsTable" role="link" data-dt-idx="next" tabindex="0" class="page-link">Next</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Links -->
+        <div class="dashboard-card text-center">
+            <div class="dashboard-grid">
+                <div class="info-section">
+                    <h3><i class="fas fa-globe"></i> School Website</h3>
+                    <p><a href="http://www.colgate.edu" target="_blank" class="action-button">Visit Colgate.edu</a></p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-external-link-alt"></i> Golf Program</h3>
+                    <p><a href="http://gocolgateraiders.com/index.aspx?tab=golf&path=mgolf" target="_blank" class="action-button">View Golf Program</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Compact AI Chat Bar Logic ---
+        (function() {
+            const input = document.getElementById('aiInput');
+            const sendBtn = document.getElementById('aiSend');
+            const panel = document.getElementById('aiPanel');
+            const bar = document.getElementById('aiChatbar');
+            const suggestions = document.querySelectorAll('.ai-suggestion-chip');
+
+            function appendMsg(text, who) {
+                panel.classList.add('open');
+                const div = document.createElement('div');
+                div.className = `ai-msg ${who}`;
+                div.textContent = text;
+                panel.appendChild(div);
+                panel.scrollTop = panel.scrollHeight;
+            }
+
+            function fakeAIResponse(q) {
+                // Minimal placeholder reply; hook to your backend later
+                if (/beasiswa|scholarship/i.test(q)) {
+                    return 'Beasiswa golf umumnya tersedia di Divisi I dan II. Nilai akademik yang kuat meningkatkan peluang kombinasi bantuan akademik + atletik.';
+                }
+                if (/turnamen|tournament/i.test(q)) {
+                    return 'Berikut ringkasan: lihat tabel Turnamen di bawah untuk tanggal, lokasi, dan tautan skor langsung.';
+                }
+                return 'Terima kasih! Saya akan membantu dengan informasi program, beasiswa, dan turnamen. Tanyakan apa pun yang spesifik.';
+            }
+
+            function send() {
+                const val = (input.value || '').trim();
+                if (!val) return;
+                appendMsg(val, 'user');
+                input.value = '';
+                setTimeout(() => {
+                    appendMsg(fakeAIResponse(val), 'bot');
+                }, 450);
+            }
+
+            sendBtn.addEventListener('click', send);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') send();
+            });
+            suggestions.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    input.value = btn.getAttribute('data-q');
+                    send();
+                });
+            });
+        })();
+
+        // Add animation classes on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add hover effects
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.classList.add('hover-lift');
+        });
+
+        // Enhanced table interactions
+        document.querySelectorAll('.dashboard-table tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.01)';
+                this.style.transition = 'transform 0.2s ease';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

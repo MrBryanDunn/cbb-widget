@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Golf Guide - School Search</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1a2c49 0%, #2c4a7a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #4CAF50;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a2c49;
+        }
+
+        /* AI Chatbot Styles */
+        .chatbot-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .chatbot-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chatbot-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .chatbot-body {
+            padding: 2rem;
+            min-height: 400px;
+            background: #f8f9fa;
+        }
+
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            border-color: #667eea;
+        }
+
+        .chat-input button {
+            padding: 1rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .content-section h2 {
+            color: #1a2c49;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .content-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .iframe-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .iframe-container iframe {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #1a2c49;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #4CAF50;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .chatbot-body {
+                padding: 1rem;
+            }
+
+            .chat-input {
+                flex-direction: column;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* =========================
+           Compact AI Chat Bar
+           Sits below header, above content
+           ========================= */
+        :root {
+          --ai-grad-start: #cc2855; /* CGG accent pink */
+          --ai-grad-end: #1a2c49;   /* CGG deep blue */
+          --text-secondary: #6c757d;
+        }
+
+        .ai-chatbar {
+          background: #ffffff;
+          border: 1px solid #e9ecef;
+          box-shadow: 0 4px 6px -1px rgb(26 44 73 / 0.1), 0 2px 4px -2px rgb(26 44 73 / 0.1);
+          border-radius: 14px;
+          padding: 14px 16px;
+          margin: 1.25rem auto 1.75rem auto;
+          max-width: 1200px;
+        }
+
+        .ai-chatbar-top {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 10px;
+        }
+
+        .ai-chip-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 12px;
+          font-weight: 600;
+          font-size: 0.85rem;
+          color: #fff;
+          background: linear-gradient(90deg, var(--ai-grad-start), var(--ai-grad-end));
+          border-radius: 999px;
+        }
+
+        .ai-input-row {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .ai-input {
+          flex: 1 1 auto;
+          height: 46px;
+          border: 1px solid #e9ecef;
+          border-radius: 12px;
+          padding: 0 54px 0 14px;
+          font-size: 0.95rem;
+        }
+
+        .ai-send-btn {
+          position: absolute;
+          right: 6px;
+          width: 36px;
+          height: 36px;
+          border: none;
+          border-radius: 50%;
+          color: #fff;
+          background: linear-gradient(135deg, var(--ai-grad-start), var(--ai-grad-end));
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 1px 2px 0 rgb(26 44 73 / 0.05);
+        }
+
+        .ai-suggestions-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          margin-top: 12px;
+        }
+
+        .ai-suggestions {
+          display: flex;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+
+        .ai-suggestion-chip {
+          padding: 10px 16px;
+          font-size: 0.95rem;
+          border-radius: 999px;
+          background: #f8f9fa;
+          border: none;
+          color: #1a2c49;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .ai-suggestion-chip:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(204, 40, 85, 0.2);
+        }
+
+        #suggestion-text {
+          display: inline-block;
+          transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .ai-suggestion-chip.changing #suggestion-text {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+
+        .ai-chatpanel {
+          margin-top: 12px;
+          border: 1px solid #e9ecef;
+          border-radius: 12px;
+          padding: 12px;
+          display: none;
+          background: #fff;
+        }
+
+        .ai-chatpanel.open { display: block; }
+
+        .ai-msg {
+          padding: 10px 12px;
+          border-radius: 10px;
+          margin-bottom: 8px;
+          font-size: 0.95rem;
+        }
+
+        .ai-msg.user {
+          background: #f1f3f5;
+          color: #1a2c49;
+        }
+
+        .ai-msg.bot {
+          background: #f9f2f4;
+          border: 1px solid #f5ccd7;
+        }
+
+        /* Responsive adjustments for AI chatbar */
+        @media (max-width: 768px) {
+            .ai-chatbar {
+                margin: 1rem auto 1.5rem auto;
+                padding: 12px;
+            }
+            .ai-suggestions-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .ai-suggestions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .ai-suggestions > div {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+            }
+            .ai-suggestion-chip {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">College Golf Guide</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#school-search">School Search</a></li>
+                    <li><a href="#college-bound-club">College Bound Club</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <a href="#login" class="btn btn-primary">Login</a>
+                <a href="#ajga" class="btn btn-secondary">AJGA</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact AI Chat Bar -->
+    <div class="ai-chatbar" id="aiChatbar">
+        <div class="ai-chatbar-top">
+            <img src="cbb-school_files/image.png" alt="AI Assistant" style="width: 48px; height: 48px; border-radius: 50%; margin-right: 12px; flex-shrink: 0;" />
+            <span class="text-secondary" style="font-size:0.95rem">I am your personal recruiting assistant. I'm trained on 15 years of knowledge of the recruiting process and I have access to data from U.S. junior golf rankings and the makeup of every college golf roster.
+
+                Ask me anything from general advice on how to navigate the recruiting process to finding specific schools you'd be a fit at based on your junior golf statistics — from D1 powerhouses to hidden D3 gems.</span>
+        </div>
+        <div class="ai-input-row">
+            <input id="aiInput" class="ai-input" type="text" placeholder="What college golf teams am I a good fit for?" />
+            <button id="aiSend" class="ai-send-btn" aria-label="Send">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="ai-suggestions-row">
+            <div class="ai-suggestions">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 0.85rem; color: #6c757d; font-weight: 500; white-space: nowrap;">Some questions you can ask RecruitAI:</span>
+                    <button id="ai-suggestion-chip" class="ai-suggestion-chip" data-q="">
+                        <span id="suggestion-text">When should I start reaching out to college coaches?</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ai-chatpanel" id="aiPanel" aria-live="polite"></div>
+        <div style="text-align: center; margin-top: 16px; font-size: 0.9rem; color: #000000; font-weight: bold;">
+            You must be part of the College Bound Club to access AI Recruiting. Sign up for access <a href="#" style="color: #cc2855; text-decoration: none; font-weight: bold;">here</a>.
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-section slide-in">
+            <h2>School Search</h2>
+            <p>Find the perfect college golf program that matches your academic and athletic goals. Our comprehensive database includes every 4-year and 2-year men's and women's intercollegiate golf program in the United States.</p>
+            
+            <div class="iframe-container">
+                <iframe src="cbb-school_files/saved_resource.html" width="100%" height="600" title="School Search Database"></iframe>
+            </div>
+        </div>
+
+        <div class="content-section fade-in">
+            <h2>Why Choose College Golf Guide?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-database" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                    <h3>Comprehensive Database</h3>
+                    <p>Access detailed information on every college golf program in the U.S.</p>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-graduation-cap" style="font-size: 3rem; color: #4CAF50; margin-bottom: 1rem;"></i>
+                    <h3>Academic Excellence</h3>
+                    <p>Find programs that balance athletic achievement with academic success</p>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-trophy" style="font-size: 3rem; color: #ff9800; margin-bottom: 1rem;"></i>
+                    <h3>Scholarship Opportunities</h3>
+                    <p>Discover financial aid and scholarship options for student-athletes</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section fade-in">
+            <h2>Our Services</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="padding: 1.5rem; border-left: 4px solid #667eea; background: #f8f9fa; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #667eea;">The College Golf Guide</h3>
+                    <p>Comprehensive resource with detailed information on college golf programs, including contact information, facilities, and program highlights.</p>
+                </div>
+                <div style="padding: 1.5rem; border-left: 4px solid #4CAF50; background: #f8f9fa; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #4CAF50;">Video Guides</h3>
+                    <p>Expert-led video content covering recruitment strategies, college selection, and golf improvement techniques.</p>
+                </div>
+                <div style="padding: 1.5rem; border-left: 4px solid #ff9800; background: #f8f9fa; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #ff9800;">Personal Mentoring</h3>
+                    <p>One-on-one guidance from experienced professionals to help you navigate the college golf recruitment process.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>The College Golf Guide contains valuable data on every 4-yr & 2-yr men's & women's intercollegiate golf program in the U.S.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#journey">The Journey</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#my-account">My Account</a></li>
+                        <li><a href="#subscriptions">My Subscriptions</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +603-817-8941</p>
+                    <p><i class="fas fa-envelope"></i> info@collegegolf.com</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="color: #ccc; margin-right: 1rem; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #ccc; margin-right: 1rem; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 College Golf Guide • All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Compact AI Chat Bar functionality
+        (function() {
+            const input = document.getElementById('aiInput');
+            const sendBtn = document.getElementById('aiSend');
+            const panel = document.getElementById('aiPanel');
+            const suggestionChip = document.getElementById('ai-suggestion-chip');
+            const suggestionText = document.getElementById('suggestion-text');
+
+            // Array of suggestion questions
+            const suggestions = [
+                {
+                    text: "When should I start reaching out to college coaches?",
+                    dataQ: "When should I start reaching out to college coaches?"
+                },
+                {
+                    text: "How likely am I to be a good fit on the University of New Hampshire golf team?",
+                    dataQ: "How likely am I to be a good fit on the University of New Hampshire golf team?"
+                },
+                {
+                    text: "What schools am I a good fit for given my junior golf performance and academic preferences?",
+                    dataQ: "What schools similar to Colgate might I be a fit for?"
+                },
+                {
+                    text: "What tournaments should I be playing in to get my ranking up?",
+                    dataQ: "How does the junior golf performance of Colgate players compare to mine?"
+                }
+                
+            ];
+
+            let currentSuggestionIndex = 0;
+            let suggestionInterval;
+
+            function cycleSuggestions() {
+                suggestionInterval = setInterval(() => {
+                    suggestionChip.classList.add('changing');
+                    
+                    setTimeout(() => {
+                        currentSuggestionIndex = (currentSuggestionIndex + 1) % suggestions.length;
+                        const currentSuggestion = suggestions[currentSuggestionIndex];
+                        suggestionText.textContent = currentSuggestion.text;
+                        suggestionChip.setAttribute('data-q', currentSuggestion.dataQ);
+                        suggestionChip.classList.remove('changing');
+                    }, 300);
+                }, 4000); // Change every 4 seconds
+            }
+
+            function stopCycling() {
+                if (suggestionInterval) {
+                    clearInterval(suggestionInterval);
+                }
+            }
+
+            function appendMsg(text, who) {
+                panel.classList.add('open');
+                const div = document.createElement('div');
+                div.className = `ai-msg ${who}`;
+                div.textContent = text;
+                panel.appendChild(div);
+                panel.scrollTop = panel.scrollHeight;
+            }
+
+            function generateAIResponse(q) {
+                if (/coach|kircher|reach out|contact/i.test(q)) {
+                    return 'Coach Kircher typically reviews emails early mornings and early afternoons on weekdays. Include your academics, tournament results, and a concise intro.';
+                }
+                if (/similar|schools|fit|colgate/i.test(q)) {
+                    return 'Based on academic selectivity and program profile, consider Patriot League and comparable D1 programs with strong academics.';
+                }
+                if (/tournament|ranking|performance|compare/i.test(q)) {
+                    return 'Compare your scoring differential, national ranking, and strength of schedule to current roster averages to gauge fit.';
+                }
+                return 'I can help analyze program fit, outreach timing, and compare your profile with current players. Ask a specific question to begin.';
+            }
+
+            function send() {
+                const val = (input.value || '').trim();
+                if (!val) return;
+                appendMsg(val, 'user');
+                input.value = '';
+                stopCycling(); // Stop cycling when user interacts
+                setTimeout(() => appendMsg(generateAIResponse(val), 'bot'), 400);
+            }
+
+            // Initialize the first suggestion
+            const firstSuggestion = suggestions[0];
+            suggestionText.textContent = firstSuggestion.text;
+            suggestionChip.setAttribute('data-q', firstSuggestion.dataQ);
+
+            // Start cycling suggestions
+            cycleSuggestions();
+
+            // Event listeners
+            sendBtn.addEventListener('click', send);
+            input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+            
+            suggestionChip.addEventListener('click', () => { 
+                const currentQ = suggestionChip.getAttribute('data-q');
+                input.value = currentQ; 
+                send(); 
+            });
+
+            // Pause cycling when user focuses on input
+            input.addEventListener('focus', stopCycling);
+            input.addEventListener('blur', () => {
+                if (!panel.classList.contains('open')) {
+                    cycleSuggestions();
+                }
+            });
+        })();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation classes on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
